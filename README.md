@@ -10,10 +10,10 @@
 
 [시스템 구조](#시스템-구조) · [로봇과 구역](#로봇과-구역) · [파트별 상태](#파트별-상태) · [관제 규칙](#관제가-지키는-규칙) · [인터페이스](#인터페이스) · [실행](#실행) · [시뮬레이션](#gazebo-시뮬레이션) · [테스트](#테스트) · [문서](#문서) · [협업 규칙](#협업-규칙)
 
-<img src="docs/part3/sim/corridor-replay.gif" width="900" alt="Gazebo에서 침상 이송 로봇이 복도를 빠져나온 뒤 대기하던 약품 운송 로봇이 반대 방향으로 통과하는 경로와 두 로봇 사이 거리">
+<a href="docs/part3/demo/ward-handoff.gif"><img src="docs/part3/demo/ward-handoff.gif" width="680" alt="모의 병동에서 약품 운송 로봇이 오른쪽으로 비켜서고 인형을 실은 침상 이송 로봇이 왼쪽 복도로 들어가는 실물 주행 영상"></a>
 
-**Gazebo 주행 기록 재생** · 침상 이송 로봇이 복도를 빠져나오면 약품 운송 로봇이 반대 방향으로 출발합니다.<br>
-[이동 좌표](docs/part3/sim/data/a_trial1.csv) · [관제 이벤트](docs/part3/sim/data/a_trial1_aligned.md) · [관제 화면](docs/part3/ui/screens/4o-160709.png)
+**모의 병동에서 TurtleBot4 두 대가 교행하는 모습 · 2배속**<br>
+약품 운송 로봇이 오른쪽으로 비켜서면 인형을 실은 침상 이송 로봇이 복도로 들어갑니다.
 
 </div>
 
@@ -195,6 +195,15 @@ ros2 run part6_obstacle_classifier obstacle_classifier --ros-args \
 - PART 05의 카메라 구도별 설정(`methods.local.json`) 만들기는 [PART 05 README](src/part5_bed_exit/README.md)에 있습니다.
 
 ## Gazebo 시뮬레이션
+
+<div align="center">
+
+<img src="docs/part3/sim/corridor-replay.gif" width="900" alt="Gazebo에서 침상 이송 로봇이 복도를 빠져나온 뒤 대기하던 약품 운송 로봇이 반대 방향으로 통과하는 경로와 두 로봇 사이 거리">
+
+**Gazebo 시나리오 A · 1회차** · 침상 이송 로봇이 복도를 빠져나오면 약품 운송 로봇이 반대 방향으로 출발합니다.<br>
+[이동 좌표](docs/part3/sim/data/a_trial1.csv) · [관제 이벤트](docs/part3/sim/data/a_trial1_aligned.md) · [관제 화면](docs/part3/ui/screens/4o-160709.png)
+
+</div>
 
 실물 시험 전에 두 로봇의 충돌 방지와 시나리오를 Gazebo에서 확인할 수 있습니다. 실물과 섞이지 않도록 로컬 발견 서버(127.0.0.1:11888)와 별도 도메인(97), 별도 DB(`~/.bad/bad_sim.db`)를 씁니다.
 
